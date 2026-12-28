@@ -98,19 +98,12 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    G(["目標：上班低調瀏覽<br/>Goal: browse discreetly at work"]) --> D1{"怎麼偽裝？<br/>How to disguise?"}
-    D1 -->|"採用 chosen"| A1["只換外觀：CSS 加頁面標記<br/>Visual only: CSS and page markers"]
-    D1 -.->|"放棄 dropped"| X1["爬蟲、存資料、匯出<br/>Scraping, storing, exporting"]
-    A1 --> D2{"2026-12-15 介面長什麼樣？<br/>What does the UI look like?"}
-    D2 -->|"採用 chosen"| A2["真的收件匣：解析器輸出郵件列<br/>Real inbox: parsers emit mail rows"]
-    A2 --> D3{"2026-12-16 頁面凍結怎麼辦？<br/>Pages freeze?"}
+    G(["目標：上班低調瀏覽<br/>Goal: browse discreetly at work"]) --> D3{"2026-12-16 頁面凍結怎麼辦？<br/>Pages freeze?"}
     D3 -->|"採用 chosen"| A3["節流觀察器、防抖、清單分頁載入<br/>Throttle observers, debounce, paged list"]
 ```
 
 | 日期 / Date | 決策 / Decision | 原因 / Why |
 |---|---|---|
-| 起始 / Start | 只換外觀，不爬資料 / Visual only, no scraping | 唯一權限是 `storage`，什麼都不送出 / `storage` is the only permission; nothing is sent |
-| 2026-12-15 | 各站改成真的收件匣介面 / Real inbox UI per site | 作者指定參考一個把 Threads 畫成郵件清單的開源主題 / The owner pointed to an open-source Threads theme |
 | 2026-12-16 | 節流觀察器、分頁載入（`7c4a465`、`7bda374`、`7873237`） / Throttle observers, paged list | 修正蝦皮與 X 頁面凍結 / Fixes Shopee and X freezes |
 
 ## 7. 作者與授權 / Author & License
