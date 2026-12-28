@@ -260,3 +260,19 @@ test("manifest loads src/pip.js before src/shell.js and keeps permissions unchan
     assert.ok(pipIdx < shellIdx, "src/pip.js before src/shell.js");
   }
 });
+
+test("toggle(frame) switches to that frame's video while another one is popped out", async () => {
+  const docA = makeDoc();
+  const a = makeVideo({ doc: docA, inInbox: true });
+  docA.querySelectorAll = (s) => (s === "video" ? [a] : []);
+  docA.pictureInPictureElement = a;
+  const docB = makeDoc();
+  const b = makeVideo({ doc: docB, inInbox: true });
+  docB.querySelectorAll = (s) => (s === "video" ? [b] : []);
+  const frameA = { contentDocument: docA, closest: () => ({}) };
+  const frameB = { contentDocument: docB, closest: () => ({}) };
+  const pip = loadPip(makeDoc({ iframes: [frameA, frameB] }));
+  assert.equal(await pip.toggle(frameB), "on");
+  assert.equal(docB.pictureInPictureElement, b);
+  assert.equal(await pip.toggle(frameA), "off");
+});

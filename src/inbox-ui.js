@@ -341,7 +341,7 @@
                 text: t("子母畫面")
               });
               pipBtn.addEventListener("click", () => {
-                const p = window.OfficePip?.toggle();
+                const p = window.OfficePip?.toggle(frame);
                 if (!p) return note(t("這個影片無法使用子母畫面"));
                 p.then((r) => {
                   if (r === "none" || r === "fail") note(t("這個影片無法使用子母畫面"));

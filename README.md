@@ -60,7 +60,7 @@ git clone https://github.com/chase5ws/owolook.git
 開發 / Development:
 
 ```bash
-npm test          # 40 個測試：manifest、權限、樣式範圍、子母畫面、各站解析器 / 40 tests
+npm test          # 41 個測試：manifest、權限、樣式範圍、子母畫面、各站解析器 / 41 tests
 npm run setup     # 啟用版本號 hook / enable the version hook
 ```
 

@@ -90,9 +90,18 @@
     return Promise.all(jobs).then(() => {});
   }
 
-  function toggle() {
+  function videoIn(frame) {
+    try {
+      return [...frame.contentDocument.querySelectorAll("video")].filter((v) => v.readyState > 0).sort((a, b) => areaOf(b) - areaOf(a))[0] || null;
+    } catch {
+      return null;
+    }
+  }
+
+  function toggle(frame) {
+    const own = frame ? videoIn(frame) : null;
     const activeDoc = findActiveDoc();
-    if (activeDoc) {
+    if (activeDoc && (!own || own === activeDoc.pictureInPictureElement)) {
       try {
         if (typeof activeDoc.exitPictureInPicture !== "function") return Promise.resolve("fail");
         return Promise.resolve(activeDoc.exitPictureInPicture()).then(
@@ -103,7 +112,7 @@
         return Promise.resolve("fail");
       }
     }
-    const v = pickVideo();
+    const v = own || pickVideo();
     if (!v) return Promise.resolve("none");
     try {
       if (typeof v.removeAttribute === "function") v.removeAttribute("disablePictureInPicture");
