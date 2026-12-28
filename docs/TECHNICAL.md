@@ -1,14 +1,14 @@
-# OwOlook 技術文件 / Technical Reference
+# SlackerMod 技術文件 / Technical Reference
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/brand/logo-dark.png"><img src="../assets/brand/logo.png" width="128" alt="OwOlook logo"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/brand/logo-dark.png"><img src="../assets/brand/logo.png" width="128" alt="SlackerMod logo"></picture></p>
 
 把 9 個網站換成郵件收件匣外觀的 Chrome 擴充（只換外觀、不爬資料） · A Chrome extension that skins 9 sites as a mail inbox (visual only, no scraping)
 
-[![test](https://github.com/chase5ws/owolook/actions/workflows/test.yml/badge.svg)](https://github.com/chase5ws/owolook/actions/workflows/test.yml) ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black) ![Chrome](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white) ![Deploy](https://img.shields.io/badge/deploy-load%20unpacked-lightgrey) ![License](https://img.shields.io/badge/license-MIT-blue)
+[![test](https://github.com/chase5ws/slackermod/actions/workflows/test.yml/badge.svg)](https://github.com/chase5ws/slackermod/actions/workflows/test.yml) ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black) ![Chrome](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white) ![Deploy](https://img.shields.io/badge/deploy-load%20unpacked-lightgrey) ![License](https://img.shields.io/badge/license-MIT-blue)
 
-介紹簡報 / Slides: https://chase5ws.com/os/slides/owolook/ · 作者網站 / Author: https://chase5ws.com
+介紹簡報 / Slides: https://chase5ws.com/os/slides/slackermod/ · 作者網站 / Author: https://chase5ws.com
 
-> 這是完整技術文件；使用說明看 [README](../README.md)，技術圖的簡報版在 https://chase5ws.com/os/slides/owolook/ 。 / Full technical reference. For usage see the [README](../README.md); the diagrams are also in the slides.
+> 這是完整技術文件；使用說明看 [README](../README.md)，技術圖的簡報版在 https://chase5ws.com/os/slides/slackermod/ 。 / Full technical reference. For usage see the [README](../README.md); the diagrams are also in the slides.
 
 ## 1. 概覽 / Overview
 
@@ -16,15 +16,15 @@
 
 At work you may want a quick look at social media or a video, but the screen makes it obvious you are not working. Most "disguise" tools need broad permissions, send data somewhere, or change the site itself.
 
-OwOlook 是一個 Chrome 擴充功能（Manifest V3）：只讀取頁面上已經顯示的文字和圖片，由每個網站各自的解析程式整理成寄件者、主旨、內文、時間與圖片，再在你自己的瀏覽器裡排成郵件清單與讀取窗格。所有外觀改動只在開啟時生效，關掉就完全恢復原網頁。唯一要求的權限是 `storage`（儲存設定）。
+SlackerMod 是一個 Chrome 擴充功能（Manifest V3）：只讀取頁面上已經顯示的文字和圖片，由每個網站各自的解析程式整理成寄件者、主旨、內文、時間與圖片，再在你自己的瀏覽器裡排成郵件清單與讀取窗格。所有外觀改動只在開啟時生效，關掉就完全恢復原網頁。唯一要求的權限是 `storage`（儲存設定）。
 
-OwOlook is a Chrome extension (Manifest V3). It reads only the text and images already shown on the page; a parser for each site turns them into sender, subject, body, time and images, and the extension lays them out as a mail list and reading pane in your own browser. Its styling applies only while it is on, so turning it off restores the original page. The only permission it asks for is `storage` (to save settings).
+SlackerMod is a Chrome extension (Manifest V3). It reads only the text and images already shown on the page; a parser for each site turns them into sender, subject, body, time and images, and the extension lays them out as a mail list and reading pane in your own browser. Its styling applies only while it is on, so turning it off restores the original page. The only permission it asks for is `storage` (to save settings).
 
 結果：支援 Facebook、Instagram、Threads、YouTube、X、Reddit、巴哈姆特、104 人力銀行與 104 履歷診療室；給想讓上班多一點樂趣的一般使用者。專案開始於 2026-12。
 
 Result: works on Facebook, Instagram, Threads, YouTube, X, Reddit, Bahamut, 104 and the 104 Resume Clinic, for anyone who wants work to be a little more fun. Started 2026-12.
 
-> OwOlook 只是一個「濾鏡」擴充功能：只換畫面的樣子，不是爬蟲，也不會改動網站的內容、帳號或資料。 / OwOlook is only a visual filter. It is not a scraper or crawler, and it changes nothing about the sites, your accounts or your data.
+> SlackerMod 只是一個「濾鏡」擴充功能：只換畫面的樣子，不是爬蟲，也不會改動網站的內容、帳號或資料。 / SlackerMod is only a visual filter. It is not a scraper or crawler, and it changes nothing about the sites, your accounts or your data.
 
 ## 2. 功能 / Features
 
@@ -57,7 +57,7 @@ Result: works on Facebook, Instagram, Threads, YouTube, X, Reddit, Bahamut, 104 
 flowchart LR
     U["使用者 / User"] --> TAB
     subgraph PC["User's PC - Chrome"]
-        subgraph EXT["OwOlook extension MV3"]
+        subgraph EXT["SlackerMod extension MV3"]
             BG["background.js<br/>service worker"]
             POP["popup.html + popup.js"]
             ST[("chrome.storage.local<br/>enabled, lang, saved, dimImages")]
@@ -217,20 +217,20 @@ sequenceDiagram
 
 ## 8. 安裝與執行 / Setup & Run
 
-OwOlook 沒有上架 Chrome 線上應用程式商店，要用「載入未封裝項目」安裝；Chrome 與 Edge、Brave、Arc 等 Chromium 瀏覽器都能用。
+SlackerMod 沒有上架 Chrome 線上應用程式商店，要用「載入未封裝項目」安裝；Chrome 與 Edge、Brave、Arc 等 Chromium 瀏覽器都能用。
 
-OwOlook is not on the Chrome Web Store; load it as an unpacked extension in Chrome or a Chromium browser such as Edge, Brave or Arc.
+SlackerMod is not on the Chrome Web Store; load it as an unpacked extension in Chrome or a Chromium browser such as Edge, Brave or Arc.
 
-1. **取得檔案 / Get the files** — [Download ZIP](https://github.com/chase5ws/owolook/archive/refs/heads/main.zip) 並解壓到會長期保留的位置，或 `git clone https://github.com/chase5ws/owolook.git` / unzip somewhere you will keep, or clone.
+1. **取得檔案 / Get the files** — [Download ZIP](https://github.com/chase5ws/slackermod/archive/refs/heads/main.zip) 並解壓到會長期保留的位置，或 `git clone https://github.com/chase5ws/slackermod.git` / unzip somewhere you will keep, or clone.
 2. **擴充功能頁 / Extensions page** — 網址列輸入 `chrome://extensions`（Edge：`edge://extensions`）。
 3. **開發人員模式 / Developer mode** — 打開右上角開關 / turn on the top-right switch.
 4. **載入 / Load** — 按「載入未封裝項目 / Load unpacked」，選直接含有 `manifest.json` 的資料夾（ZIP 若多一層要選裡面那層） / choose the folder that directly contains `manifest.json`.
-5. **釘選 / Pin** — 點拼圖圖示把 OwOlook 釘到工具列 / pin it from the puzzle icon.
+5. **釘選 / Pin** — 點拼圖圖示把 SlackerMod 釘到工具列 / pin it from the puzzle icon.
 6. **使用 / Use** — 打開 YouTube 等支援網站並重新整理；`Alt+Shift+M` 開關外觀 / open a supported site, refresh, and toggle with `Alt+Shift+M`.
 
 資料夾請保留：Chrome 從這個資料夾載入擴充，刪掉或搬走就會失效。 / Keep the folder: Chrome loads the extension from it.
 
-**更新 / Update**: 取代資料夾或 `git pull` → 在 `chrome://extensions` 按 OwOlook 的重新載入 → 重新整理開著的網頁。擴充卡片顯示版本號與 commit。 / Replace the folder or `git pull`, reload OwOlook at `chrome://extensions`, refresh open pages. The card shows the version and commit.
+**更新 / Update**: 取代資料夾或 `git pull` → 在 `chrome://extensions` 按 SlackerMod 的重新載入 → 重新整理開著的網頁。擴充卡片顯示版本號與 commit。 / Replace the folder or `git pull`, reload SlackerMod at `chrome://extensions`, refresh open pages. The card shows the version and commit.
 
 **常見問題 / Troubleshooting**
 
@@ -303,7 +303,7 @@ Release: no packaging or store listing; users download the ZIP or clone from Git
 
 - 程式碼全部自己撰寫，沒有第三方程式庫、字型檔或圖片；圖示是本專案自己的 logo。 / All code is original, with no third-party libraries, fonts or images; icons are the project's own logo.
 - 不含 Microsoft、Apple、Meta、Google 等公司的標誌或圖檔；macOS 偽裝畫面用的是自己畫的蘋果風格圖形（偏白帶淡黃、咬口在右），不是正版標誌，其餘只用文字和進度條。 / No logos or image files from Microsoft, Apple, Meta, Google or others; the macOS cover uses an original apple-style drawing, not the real logo.
-- 名稱用 OwOlook，不使用 Outlook、Windows、macOS 商標當產品名；網站與系統名稱只用來說明相容對象。 / The product name does not use Outlook, Windows or macOS trademarks; site and system names only describe compatibility.
+- 名稱用 SlackerMod，不使用 Outlook、Windows、macOS 商標當產品名；網站與系統名稱只用來說明相容對象。 / The product name does not use Outlook, Windows or macOS trademarks; site and system names only describe compatibility.
 
 **免責聲明 / Disclaimer**: 本專案與 Microsoft、Apple、104 人力銀行、Meta、Google、X Corp.、Reddit、巴哈姆特無關，也未經其授權或背書。Outlook、Windows 是 Microsoft 的商標，macOS 是 Apple 的商標，各網站名稱屬於其所有者，這裡只是描述風格。本專案免費、非商業，沒有用於爬蟲或蒐集資料，只是畫面濾鏡。使用各網站時請自行遵守其服務條款，並在不影響工作的前提下當作娛樂使用。
 
@@ -323,13 +323,13 @@ This project is not affiliated with, authorized or endorsed by Microsoft, Apple,
 
 ```mermaid
 timeline
-    title OwOlook development
+    title SlackerMod development
     2026-12-15 : Mail Skin for the 104 Resume Clinic in Gmail and Outlook looks
                : Outlook-only skin, Facebook, Instagram, Threads, YouTube, Bahamut added
                : Task specs in docs/tasks drive AI agent work
                : v0.8.0 with saved items, FB group folders, Shopee inbox
     2026-12-16 : Merge with X, Reddit, cover screens, search and native fallback
-               : Renamed OwOlook, i18n, image lightbox
+               : Renamed, i18n, image lightbox
                : Freeze fixes by throttling observers : Shopee removed
                : v1.0 CSS-filter rebuild reverted, inbox view kept
                : Version 0.9.N from the commit count
@@ -380,7 +380,7 @@ timeline
 擴充本身的版本號是 `0.9.N`（N = GitHub commit 數），旁邊顯示 commit 短 hash（例如 `0.9.58 · b9a6344`），彈出視窗最下面與擴充卡片都看得到。 / The extension's own version is `0.9.N` (N = commit count) with a short hash (for example `0.9.58 · b9a6344`), shown in the popup and on the extension card.
 
 - 作者 / Author: Chase Tseng · https://chase5ws.com · GitHub [@chase5ws](https://github.com/chase5ws)
-- 專案 / Project: https://github.com/chase5ws/owolook
+- 專案 / Project: https://github.com/chase5ws/slackermod
 - LinkedIn: https://www.linkedin.com/in/chase5ws/
 - 問題與回報 / Questions and bug reports: support@chase5ws.com，或開 issue／PR / or open an issue or PR
 - 授權 / License: MIT（見 [LICENSE](../LICENSE)） / MIT (see [LICENSE](../LICENSE))

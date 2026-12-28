@@ -1,18 +1,18 @@
-# OwOlook · ver 95
+# SlackerMod · ver 95
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark.png"><img src="assets/brand/logo.png" width="128" alt="OwOlook logo"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark.png"><img src="assets/brand/logo.png" width="128" alt="SlackerMod logo"></picture></p>
 
 把 9 個網站換成郵件收件匣外觀的 Chrome 擴充（只換外觀、不爬資料） · A Chrome extension that skins 9 sites as a mail inbox (visual only, no scraping)
 
-[![CI](https://github.com/chase5ws/owolook/actions/workflows/test.yml/badge.svg)](https://github.com/chase5ws/owolook/actions/workflows/test.yml) ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black) ![Platform](https://img.shields.io/badge/platform-Chrome%20MV3-555555) ![License](https://img.shields.io/badge/license-MIT-blue)
+[![CI](https://github.com/chase5ws/slackermod/actions/workflows/test.yml/badge.svg)](https://github.com/chase5ws/slackermod/actions/workflows/test.yml) ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black) ![Platform](https://img.shields.io/badge/platform-Chrome%20MV3-555555) ![License](https://img.shields.io/badge/license-MIT-blue)
 
-技術簡報（完整技術圖）/ Tech slides (full diagrams): https://chase5ws.com/os/slides/owolook/ · 技術文件 / Technical reference: [docs/TECHNICAL.md](docs/TECHNICAL.md) · 作者網站 / Author: https://chase5ws.com
+技術簡報（完整技術圖）/ Tech slides (full diagrams): https://chase5ws.com/os/slides/slackermod/ · 技術文件 / Technical reference: [docs/TECHNICAL.md](docs/TECHNICAL.md) · 作者網站 / Author: https://chase5ws.com
 
 ## 1. 這是什麼 / What it is
 
-上班想滑一下社群或看影片，但畫面一眼就看得出不是在工作。OwOlook 把網站排成郵件收件匣：寄件者、主旨、預覽、時間，點一封在讀取窗格看全文。
+上班想滑一下社群或看影片，但畫面一眼就看得出不是在工作。SlackerMod 把網站排成郵件收件匣：寄件者、主旨、預覽、時間，點一封在讀取窗格看全文。
 
-At work you may want a quick look at social media or a video, but the screen gives it away. OwOlook lays the site out as a mail inbox: sender, subject, preview, time, and a reading pane for the full item.
+At work you may want a quick look at social media or a video, but the screen gives it away. SlackerMod lays the site out as a mail inbox: sender, subject, preview, time, and a reading pane for the full item.
 
 > 只是一個畫面「濾鏡」：只讀頁面上已經顯示的內容，不是爬蟲，不送出任何資料，關掉就恢復原網頁。 / It is only a visual filter: it reads what the page already shows, is not a scraper, sends nothing, and turning it off restores the page.
 
@@ -42,14 +42,14 @@ At work you may want a quick look at social media or a video, but the screen giv
 沒有上架商店，用「載入未封裝項目」安裝；Chrome、Edge、Brave、Arc 都可以。 / Not on the Web Store; load it unpacked in Chrome, Edge, Brave or Arc.
 
 ```bash
-git clone https://github.com/chase5ws/owolook.git
+git clone https://github.com/chase5ws/slackermod.git
 ```
 
 1. 開 `chrome://extensions`，打開右上角「開發人員模式」。 / Open `chrome://extensions` and turn on Developer mode.
 2. 按「載入未封裝項目」，選含有 `manifest.json` 的資料夾。 / Click "Load unpacked" and pick the folder that contains `manifest.json`.
 3. 打開 YouTube 等支援網站並重新整理；`Alt+Shift+M` 開關外觀。 / Open a supported site and refresh; toggle with `Alt+Shift+M`.
 
-不用 git 也可以：[下載 ZIP / Download ZIP](https://github.com/chase5ws/owolook/archive/refs/heads/main.zip)。資料夾請保留，Chrome 從這裡載入擴充。 / Keep the folder: Chrome loads the extension from it.
+不用 git 也可以：[下載 ZIP / Download ZIP](https://github.com/chase5ws/slackermod/archive/refs/heads/main.zip)。資料夾請保留，Chrome 從這裡載入擴充。 / Keep the folder: Chrome loads the extension from it.
 
 | 狀況 / Problem | 處理 / Fix |
 |---|---|
@@ -83,7 +83,7 @@ flowchart LR
 | 本機設定 / Storage | 開關、語言、收藏；唯一權限是 `storage` / On/off, language, saved items; `storage` is the only permission |
 | 背景與彈出視窗 / Background and popup | `Alt+Shift+M`、`off` 徽章、設定畫面 / Shortcut, `off` badge, settings |
 
-沒有伺服器，也沒有資料庫。完整元件圖、流程循序圖與發布流程在[技術簡報](https://chase5ws.com/os/slides/owolook/)；資料格式、目錄與測試細節在[技術文件](docs/TECHNICAL.md)。 / No server and no database. The full component, sequence and release diagrams are in the [tech slides](https://chase5ws.com/os/slides/owolook/); data formats, layout and test details are in the [technical reference](docs/TECHNICAL.md).
+沒有伺服器，也沒有資料庫。完整元件圖、流程循序圖與發布流程在[技術簡報](https://chase5ws.com/os/slides/slackermod/)；資料格式、目錄與測試細節在[技術文件](docs/TECHNICAL.md)。 / No server and no database. The full component, sequence and release diagrams are in the [tech slides](https://chase5ws.com/os/slides/slackermod/); data formats, layout and test details are in the [technical reference](docs/TECHNICAL.md).
 
 ## 5. 安全與限制 / Security & Limitations
 

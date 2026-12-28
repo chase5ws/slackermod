@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
 <defs>
-<linearGradient id="g-owolook" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
-<linearGradient id="g-owolook-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="g-slackermod" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+<linearGradient id="g-slackermod-gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs>
-<rect x="16" y="16" width="480" height="480" rx="112" fill="url(#g-owolook)"/>
-<rect x="16" y="16" width="480" height="480" rx="112" fill="url(#g-owolook-gl)"/>
+<rect x="16" y="16" width="480" height="480" rx="112" fill="url(#g-slackermod)"/>
+<rect x="16" y="16" width="480" height="480" rx="112" fill="url(#g-slackermod-gl)"/>
 <g transform="translate(111 106) scale(1.45)" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
 <style>.a{stroke:#fde047}.af{fill:#fde047;stroke:none}</style>
 <rect x="14" y="40" width="172" height="124" rx="18"/><path d="M20 50l80 56 80-56" /><circle cx="64" cy="128" r="11" class="af"/><circle cx="136" cy="128" r="11" class="af"/><path d="M84 144q8 10 16 0 8 10 16 0" class="a"/>

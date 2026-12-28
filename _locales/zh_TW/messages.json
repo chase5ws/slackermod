@@ -1,14 +1,14 @@
 {
   "extName": {
-    "message": "OwOlook"
+    "message": "SlackerMod"
   },
   "extDescription": {
     "message": "把網頁變成郵件收件匣的外觀。作者 Chase Tseng（chase5ws）"
   },
   "actionTitle": {
-    "message": "OwOlook：外觀開關"
+    "message": "SlackerMod：外觀開關"
   },
   "cmdToggle": {
-    "message": "開關 OwOlook"
+    "message": "開關 SlackerMod"
   }
 }

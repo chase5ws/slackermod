@@ -1,14 +1,14 @@
 {
   "extName": {
-    "message": "OwOlook"
+    "message": "SlackerMod"
   },
   "extDescription": {
     "message": "Restyle web pages as a mail inbox. By Chase Tseng（chase5ws）"
   },
   "actionTitle": {
-    "message": "OwOlook: toggle the skin"
+    "message": "SlackerMod: toggle the skin"
   },
   "cmdToggle": {
-    "message": "Toggle OwOlook"
+    "message": "Toggle SlackerMod"
   }
 }

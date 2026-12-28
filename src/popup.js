@@ -1,6 +1,6 @@
 const TEXT = {
   en: {
-    skin: "OwOlook style",
+    skin: "SlackerMod style",
     hint: "Alt+Shift+M toggles the skin; Esc is the boss key; Alt+P toggles Picture-in-Picture.",
     author: "Author",
     saved: "Saved",
@@ -8,7 +8,7 @@ const TEXT = {
     remove: "Remove"
   },
   zh: {
-    skin: "OwOlook 外觀",
+    skin: "SlackerMod 外觀",
     hint: "快捷鍵 Alt+Shift+M 可以一鍵開關；Esc 是老闆鍵；Alt+P 開關子母畫面。",
     author: "作者",
     saved: "收藏",
@@ -39,7 +39,7 @@ function link(s, lang) {
   a.href = s.url;
   if (s.plain) {
     a.className = "plain";
-    a.title = lang === "zh" ? "只是捷徑，尚未套用 OwOlook 外觀" : "Shortcut only, skin not applied";
+    a.title = lang === "zh" ? "只是捷徑，尚未套用 SlackerMod 外觀" : "Shortcut only, skin not applied";
   }
   a.textContent = lang === "zh" ? s.label : s.en || s.label;
   a.addEventListener("click", (e) => {
