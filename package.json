@@ -1,6 +1,6 @@
 {
   "name": "slackermod",
-  "version": "0.9.115",
+  "version": "0.9.117",
   "private": true,
   "type": "module",
   "scripts": {

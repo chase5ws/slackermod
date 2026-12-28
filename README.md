@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/chase5ws/slackermod/actions/workflows/test.yml/badge.svg)](https://github.com/chase5ws/slackermod/actions/workflows/test.yml) ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black) ![Platform](https://img.shields.io/badge/platform-Chrome%20MV3-555555) ![License](https://img.shields.io/badge/license-MIT-blue)
 
-技術簡報（完整技術圖）/ Tech slides (full diagrams): https://chase5ws.com/os/slides/slackermod/ · 技術文件 / Technical reference: [docs/TECHNICAL.md](docs/TECHNICAL.md) · 作者網站 / Author: https://chase5ws.com
+技術文件 / Technical reference: [docs/TECHNICAL.md](docs/TECHNICAL.md) · 作者 / Author: https://github.com/chase5ws
 
 ## 1. 這是什麼 / What it is
 
@@ -60,7 +60,7 @@ git clone https://github.com/chase5ws/slackermod.git
 開發 / Development:
 
 ```bash
-npm test          # 41 個測試：manifest、權限、樣式範圍、子母畫面、各站解析器 / 41 tests
+npm test          # 42 個測試：manifest、權限、樣式範圍、子母畫面、各站解析器 / 42 tests
 npm run setup     # 啟用版本號 hook / enable the version hook
 ```
 
@@ -83,7 +83,7 @@ flowchart LR
 | 本機設定 / Storage | 開關、語言、收藏；唯一權限是 `storage` / On/off, language, saved items; `storage` is the only permission |
 | 背景與彈出視窗 / Background and popup | `Alt+Shift+M`、`off` 徽章、設定畫面 / Shortcut, `off` badge, settings |
 
-沒有伺服器，也沒有資料庫。完整元件圖、流程循序圖與發布流程在[技術簡報](https://chase5ws.com/os/slides/slackermod/)；資料格式、目錄與測試細節在[技術文件](docs/TECHNICAL.md)。 / No server and no database. The full component, sequence and release diagrams are in the [tech slides](https://chase5ws.com/os/slides/slackermod/); data formats, layout and test details are in the [technical reference](docs/TECHNICAL.md).
+沒有伺服器，也沒有資料庫。完整元件圖、流程循序圖、資料格式與測試細節在[技術文件](docs/TECHNICAL.md)。 / No server and no database. Diagrams, data formats and test details are in the [technical reference](docs/TECHNICAL.md).
 
 ## 5. 安全與限制 / Security & Limitations
 
@@ -109,6 +109,6 @@ flowchart TD
 
 ## 7. 作者與授權 / Author & License
 
-<p align="center"><a href="https://chase5ws.com"><img src="https://chase5ws.com/assets/brand/author-card.png" width="640" alt="Chase Tseng, Product-minded Software Engineer. Website chase5ws.com, email support@chase5ws.com, LinkedIn linkedin.com/in/chase5ws, GitHub github.com/chase5ws"></a></p>
+<p align="center">Chase Tseng · <a href="https://github.com/chase5ws">GitHub @chase5ws</a></p>
 
 <p align="center"><sub>授權 / License: MIT（<a href="LICENSE">LICENSE</a>） · 標題的 ver N = 人為 commit 數 / ver N in the title counts human commits</sub></p>

@@ -6,9 +6,9 @@
 
 [![test](https://github.com/chase5ws/slackermod/actions/workflows/test.yml/badge.svg)](https://github.com/chase5ws/slackermod/actions/workflows/test.yml) ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black) ![Chrome](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white) ![Deploy](https://img.shields.io/badge/deploy-load%20unpacked-lightgrey) ![License](https://img.shields.io/badge/license-MIT-blue)
 
-介紹簡報 / Slides: https://chase5ws.com/os/slides/slackermod/ · 作者網站 / Author: https://chase5ws.com
+作者 / Author: https://github.com/chase5ws
 
-> 這是完整技術文件；使用說明看 [README](../README.md)，技術圖的簡報版在 https://chase5ws.com/os/slides/slackermod/ 。 / Full technical reference. For usage see the [README](../README.md); the diagrams are also in the slides.
+> 這是完整技術文件；使用說明看 [README](../README.md)。 / Full technical reference. For usage see the [README](../README.md).
 
 ## 1. 概覽 / Overview
 
@@ -379,8 +379,7 @@ timeline
 
 擴充本身的版本號是 `0.9.N`（N = GitHub commit 數），旁邊顯示 commit 短 hash（例如 `0.9.58 · b9a6344`），彈出視窗最下面與擴充卡片都看得到。 / The extension's own version is `0.9.N` (N = commit count) with a short hash (for example `0.9.58 · b9a6344`), shown in the popup and on the extension card.
 
-- 作者 / Author: Chase Tseng · https://chase5ws.com · GitHub [@chase5ws](https://github.com/chase5ws)
+- 作者 / Author: Chase Tseng · GitHub [@chase5ws](https://github.com/chase5ws)
 - 專案 / Project: https://github.com/chase5ws/slackermod
-- LinkedIn: https://www.linkedin.com/in/chase5ws/
-- 問題與回報 / Questions and bug reports: support@chase5ws.com，或開 issue／PR / or open an issue or PR
+- 問題與回報 / Questions and bug reports: https://github.com/chase5ws/slackermod/issues
 - 授權 / License: MIT（見 [LICENSE](../LICENSE)） / MIT (see [LICENSE](../LICENSE))

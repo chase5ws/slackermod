@@ -91,8 +91,10 @@
     const folders = el("nav", { id: "ols-folders" }, [
       el("div", { class: "ols-folder-group", text: t("我的最愛") }),
       el("div", { id: "ols-folder-list" }),
-      el("div", { class: "ols-folder-group ols-folder-group-sp", text: t("資料夾") }),
-      el("div", { id: "ols-disguise-list" }, window.OfficeDisguise ? window.OfficeDisguise.buttons(el) : [])
+      ...(window.OfficeDisguise ? [
+        el("div", { class: "ols-folder-group ols-folder-group-sp", text: t("資料夾") }),
+        el("div", { id: "ols-disguise-list" }, window.OfficeDisguise.buttons(el))
+      ] : [])
     ]);
     const q = header.querySelector(".ols-search-input");
     q.addEventListener("input", () => document.dispatchEvent(new CustomEvent("ols-search", { detail: q.value })));
