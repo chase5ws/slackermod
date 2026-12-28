@@ -1,6 +1,6 @@
 {
-  "name": "mail-skin",
-  "version": "0.9.111",
+  "name": "slackermod",
+  "version": "0.9.113",
   "private": true,
   "type": "module",
   "scripts": {
