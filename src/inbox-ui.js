@@ -325,7 +325,7 @@
                 window.OfficePip?.listen?.(d);
                 if (player.ytPage) {
                   const st = d.createElement("style");
-                  st.textContent = "html,body{overflow:hidden!important;background:#000!important}#masthead-container,ytd-masthead,tp-yt-app-drawer{display:none!important}#movie_player{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important}#movie_player video{width:100%!important;height:100%!important;left:0!important;top:0!important;object-fit:contain}";
+                  st.textContent = "html,body{overflow:hidden!important;background:#000!important}#masthead-container,ytd-masthead,tp-yt-app-drawer{display:none!important}#movie_player{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important;background:#000!important}#movie_player .html5-video-container{width:100%!important;height:100%!important}#movie_player video{width:100%!important;height:100%!important;left:0!important;top:0!important;object-fit:contain}";
                   d.documentElement.append(st);
                 }
               } catch {}

@@ -3,8 +3,8 @@
   "name": "__MSG_extName__",
   "short_name": "__MSG_extName__",
   "default_locale": "en",
-  "version": "0.9.117",
-  "version_name": "00956ec",
+  "version": "0.9.118",
+  "version_name": "a9e07d9",
   "description": "__MSG_extDescription__",
   "icons": {
     "16": "icons/icon16.png",
