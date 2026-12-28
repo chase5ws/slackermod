@@ -129,10 +129,17 @@
 
     let syncing = false;
 
+    function parkPane() {
+      const host = opts.parkHost;
+      if (!host || !window.OfficePip?.park) return;
+      for (const f of pane.querySelectorAll("iframe")) window.OfficePip.park(f, host);
+    }
+
     function showEmpty() {
       const text = syncing && !rows.size ? t("正在同步收件匣…") : opts.empty && !rows.size ? opts.empty : t("選取要讀取的項目");
       const cur = pane.firstChild;
       if (cur && pane.childNodes.length === 1 && cur.className === "ols-empty" && cur.textContent === text) return;
+      parkPane();
       pane.replaceChildren(el("div", { class: "ols-empty", text }));
     }
 
@@ -311,27 +318,47 @@
               allowfullscreen: "",
               style: "aspect-ratio:" + player.ratio
             });
-            if (player.ytPage) {
-              frame.addEventListener("load", () => {
+            frame.addEventListener("load", () => {
+              try {
                 const d = frame.contentDocument;
                 if (!d) return;
-                const st = d.createElement("style");
-                st.textContent = "html,body{overflow:hidden!important;background:#000!important}#masthead-container,ytd-masthead,tp-yt-app-drawer{display:none!important}#movie_player{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important}#movie_player video{width:100%!important;height:100%!important;left:0!important;top:0!important;object-fit:contain}";
-                d.documentElement.append(st);
-              });
-            }
-            if (!player.yt) {
-              imgs.replaceWith(frame);
-              return;
-            }
-            const sound = el("button", { class: "ols-unmute", type: "button", title: t("開啟聲音"), "aria-label": t("開啟聲音"), text: "\u{1F507}" });
-            sound.addEventListener("click", () => {
-              const send = (func, args) => frame.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "https://www.youtube.com");
-              send("unMute", []);
-              send("setVolume", [100]);
-              sound.remove();
+                window.OfficePip?.listen?.(d);
+                if (player.ytPage) {
+                  const st = d.createElement("style");
+                  st.textContent = "html,body{overflow:hidden!important;background:#000!important}#masthead-container,ytd-masthead,tp-yt-app-drawer{display:none!important}#movie_player{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:2147483647!important}#movie_player video{width:100%!important;height:100%!important;left:0!important;top:0!important;object-fit:contain}";
+                  d.documentElement.append(st);
+                }
+              } catch {}
             });
-            imgs.replaceWith(el("div", { class: "ols-player-wrap" }, [frame, sound]));
+            const wrapClass = "ols-player-wrap" + (player.ig ? " ols-player-wrap-ig" : "") + (player.narrow ? " ols-player-wrap-reel" : "");
+            const kids = [frame];
+            if (!player.yt) {
+              const pipBtn = el("button", {
+                class: "ols-pip-btn",
+                type: "button",
+                title: t("Alt+P：把影片彈成浮動小視窗"),
+                "aria-label": t("子母畫面"),
+                text: t("子母畫面")
+              });
+              pipBtn.addEventListener("click", () => {
+                const p = window.OfficePip?.toggle();
+                if (!p) return note(t("這個影片無法使用子母畫面"));
+                p.then((r) => {
+                  if (r === "none" || r === "fail") note(t("這個影片無法使用子母畫面"));
+                });
+              });
+              kids.push(pipBtn);
+            } else {
+              const sound = el("button", { class: "ols-unmute", type: "button", title: t("開啟聲音"), "aria-label": t("開啟聲音"), text: "\u{1F507}" });
+              sound.addEventListener("click", () => {
+                const send = (func, args) => frame.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "https://www.youtube.com");
+                send("unMute", []);
+                send("setVolume", [100]);
+                sound.remove();
+              });
+              kids.push(sound);
+            }
+            imgs.replaceWith(el("div", { class: wrapClass }, kids));
           });
         }
         parts.push(imgs);
@@ -345,6 +372,7 @@
         parts.push(el("button", { class: "ols-open", text: t("在新分頁開啟"), onclick: () => window.open(it.href, "_blank", "noopener") }));
       }
       if (it.href && window.OfficeComments?.supports(it.href)) parts.push(commentsBox(it));
+      parkPane();
       pane.replaceChildren(...parts);
       pane.scrollTop = 0;
     }
@@ -548,6 +576,7 @@
     );
 
     function reset() {
+      parkPane();
       rows.clear();
       limit = PAGE;
       hidden = 0;
@@ -600,8 +629,9 @@
   }
 
   function create(opts) {
-    const real = view("ols-real", { open: opts.open, more: opts.more, thread: opts.thread, leave: opts.leave });
-    const root = el("div", { id: "ols-inbox" }, [real.root]);
+    const parkHost = el("div", { class: "ols-pip-park" });
+    const real = view("ols-real", { open: opts.open, more: opts.more, thread: opts.thread, leave: opts.leave, parkHost });
+    const root = el("div", { id: "ols-inbox" }, [real.root, parkHost]);
     let fake = null;
     const syncFake = () => {
       const boss = document.documentElement.classList.contains("ols-boss");
@@ -616,7 +646,7 @@
     };
     new MutationObserver(syncFake).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     syncFake();
-    const keep = view("ols-saved", { title: t("收藏"), empty: t("還沒有收藏。讀信時按右上角的 \u2606 就會收進這裡。") });
+    const keep = view("ols-saved", { title: t("收藏"), empty: t("還沒有收藏。讀信時按右上角的 \u2606 就會收進這裡。"), parkHost });
     const refreshSaved = () => {
       keep.replace(savedItems());
       if (opts.onSaved) opts.onSaved(saved.size);

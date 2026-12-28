@@ -31,6 +31,7 @@ At work you may want a quick look at social media or a video, but the screen giv
 | 偽裝畫面 / Cover screens | 點「資料夾」開全螢幕假系統更新畫面 / Folder entries open a full-screen fake update screen |
 | 留言 / Comments | Reddit、X、Threads、Facebook 的留言顯示在貼文下方 / Shown under the post in the reading pane |
 | 收藏 / Saved | 讀信時按星號，彈出視窗也看得到 / Star an item; it is also listed in the popup |
+| 子母畫面 / Picture-in-Picture | `Alt+P` 或播放器／「檢視」工具列按鈕把影片彈成浮動小視窗，換封信繼續播 / `Alt+P` or the player / View button pops a video into a floating window while switching mail |
 | 開關 / Toggle | `Alt+Shift+M`、工具列圖示，或「⋯」→「顯示原網頁」 / Shortcut, toolbar icon, or "⋯" → "Show original page" |
 | 語言 / Language | 在彈出視窗切換 EN／中文 / Switch EN / 中文 in the popup |
 
@@ -59,7 +60,7 @@ git clone https://github.com/chase5ws/owolook.git
 開發 / Development:
 
 ```bash
-npm test          # 32 個測試：manifest、權限、樣式範圍、各站解析器 / 32 tests
+npm test          # 40 個測試：manifest、權限、樣式範圍、子母畫面、各站解析器 / 40 tests
 npm run setup     # 啟用版本號 hook / enable the version hook
 ```
 

@@ -47,6 +47,7 @@
     const v = VARIANTS.find((x) => x.id === id);
     if (!v || !document.body) return;
     hide();
+    window.OfficePip?.exit();
     let pct = v.os === "win" ? 12 : 8;
     node = mk("div", "ols-dg ols-dg-" + v.os);
     node.id = "ols-disguise";

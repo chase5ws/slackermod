@@ -596,6 +596,7 @@
   }
 
   function restoreAll() {
+    window.OfficePip?.exit();
     clearTimeout(timer);
     timer = 0;
     last = 0;
@@ -631,7 +632,7 @@
       const t = e.target;
       if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
       ensureInbox();
-      ROOT.classList.toggle("ols-boss");
+      if (ROOT.classList.toggle("ols-boss")) window.OfficePip?.exit();
     },
     true
   );

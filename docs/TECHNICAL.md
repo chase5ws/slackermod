@@ -35,6 +35,7 @@ Result: works on Facebook, Instagram, Threads, YouTube, X, Reddit, Bahamut, 104 
 - **留言區 / Comments** — Reddit 留言直接顯示在讀取窗格貼文下方，往下滑再多載入；X、Threads 按「查看留言」在同一位置載入；Facebook 留言透過貼文對話框讀取，舊版說明標示仍在修復中 / Reddit comments appear under the post and load more on scroll; X and Threads load them in place via "View comments"; Facebook comments are read from the post dialog and were marked as still being fixed.
 - **收藏 / Saved** — 讀信時按星號收進「收藏」，彈出視窗也看得到 / Star an item to keep it in "Saved", also listed in the popup.
 - **無聲影片預覽 / Muted video preview** — 點 YouTube 縮圖無聲播放，點喇叭才有聲音 / Click a YouTube thumbnail to play muted; click the speaker for sound.
+- **子母畫面 / Picture-in-Picture** — `Alt+P`、播放器右上角按鈕或「檢視」工具列把影片彈成浮動小視窗，換封信時透過 `moveBefore` 停放播放器不中斷播放；老闆鍵、偽裝畫面與關閉外觀時自動關閉 / `Alt+P`, the player button, or the View toolbar pops a video into a floating window and parks the iframe with `moveBefore` when switching mail; closes on boss key, cover screen, or skin off.
 - **隱藏圖片 / Hide images** — 工具列按鈕切換 `dimImages` / A toolbar button toggles `dimImages`.
 - **中英文介面 / English and Chinese UI** — 在彈出視窗切換 EN／中文，整個介面跟著換（`_locales/en`、`_locales/zh_TW`、`src/i18n.js`） / Switch in the popup and the whole UI follows.
 - **分頁偽裝 / Tab disguise** — 分頁標題和圖示換成「收件匣 - 郵件」 / The tab title and icon become "Inbox - Mail".

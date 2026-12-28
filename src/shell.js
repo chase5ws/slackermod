@@ -63,10 +63,11 @@
       ],
       檢視: () => [
         tb("隱藏／顯示圖片", () => chrome.storage.local.get("dimImages", (v) => chrome.storage.local.set({ dimImages: v.dimImages !== true }))),
+        tb("子母畫面", () => window.OfficePip?.toggle(), "Alt+P：把影片彈成浮動小視窗"),
         tb("重新整理", () => location.reload())
       ],
       說明: () => [
-        el("span", { class: "ols-tb-note", text: t("Esc：切換假收件匣　Alt+Shift+M：開關外觀　↑↓：上一封／下一封") })
+        el("span", { class: "ols-tb-note", text: t("Esc：切換假收件匣　Alt+Shift+M：開關外觀　Alt+P：子母畫面　↑↓：上一封／下一封") })
       ]
     };
     const tabs = el("div", { class: "ols-tabs" });

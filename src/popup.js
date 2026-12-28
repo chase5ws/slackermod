@@ -1,7 +1,7 @@
 const TEXT = {
   en: {
     skin: "OwOlook style",
-    hint: "Alt+Shift+M toggles the skin; Esc is the boss key.",
+    hint: "Alt+Shift+M toggles the skin; Esc is the boss key; Alt+P toggles Picture-in-Picture.",
     author: "Author",
     saved: "Saved",
     none: "Nothing saved yet. Press \u2606 while reading.",
@@ -9,7 +9,7 @@ const TEXT = {
   },
   zh: {
     skin: "OwOlook 外觀",
-    hint: "快捷鍵 Alt+Shift+M 可以一鍵開關；Esc 是老闆鍵。",
+    hint: "快捷鍵 Alt+Shift+M 可以一鍵開關；Esc 是老闆鍵；Alt+P 開關子母畫面。",
     author: "作者",
     saved: "收藏",
     none: "還沒有收藏。讀信時按右上角的 \u2606。",
