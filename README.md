@@ -1,4 +1,4 @@
-# SlackerMod · ver 96
+# SlackerMod · ver 97
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark.png"><img src="assets/brand/logo.png" width="128" alt="SlackerMod logo"></picture></p>
 
